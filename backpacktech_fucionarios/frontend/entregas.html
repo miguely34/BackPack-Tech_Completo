@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entregas Digitais (ESD) - BackPack Tech</title>
+    <link rel="stylesheet" href="css/entregas.css?v=4.8a">
+    <style>
+        .modal-content { max-width: 520px; max-height: 90vh; overflow-y: auto; }
+        #formEntrega input {
+            padding: 11px 12px;
+            background: #101114;
+            border: 1px solid #303136;
+            border-radius: 6px;
+            color: white;
+            outline: none;
+            font-size: 13px;
+        }
+        #formEntrega input:focus { border-color: #0866ff; }
+        .campos-data-duplos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .campo-bloco { display: flex; flex-direction: column; }
+        .acoes-entrega { display: flex; gap: 6px; flex-wrap: nowrap; }
+        .btn-liberar {
+            padding: 8px 11px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #123b2b;
+            color: #4ade80;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .btn-liberar:hover { background: #19543d; }
+        .btn-liberar:disabled { opacity: 0.45; cursor: not-allowed; }
+        .chave-codigo {
+            font-family: Consolas, Monaco, monospace;
+            font-size: 12px;
+            color: #93c5fd;
+        }
+        .subinfo-celula {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            margin-top: 4px;
+        }
+        #contadorEntregas { color: #888; font-size: 12px; margin-top: 15px; }
+        .nota-esd {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #93c5fd;
+            line-height: 1.5;
+        }
+        @media (max-width: 520px) {
+            .campos-data-duplos { grid-template-columns: 1fr; }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            BackPack <span>Tech</span>
+        </div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="clientes.html" class="menu-item">♧ Clientes</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">⇦ Sair do sistema</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Gerenciamento de entregas digitais (ESD)</h2>
+                <p>Libere chaves de ativação, acompanhe o status no Supabase e a telemetria no MongoDB Atlas.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">F</div>
+                <div>
+                    <strong>Funcionário</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard">
+
+            <section class="cards">
+
+                <div class="card">
+                    <h3>Total de licenças</h3>
+                    <p id="totalEntregas">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Aguardando liberação</h3>
+                    <p id="aguardandoLiberacao">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Liberadas / Ativadas</h3>
+                    <p id="licencasLiberadas">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Revogadas</h3>
+                    <p id="licencasRevogadas">0</p>
+                </div>
+
+            </section>
+
+            <section class="content-box">
+
+                <div class="section-header">
+                    <h2>Licenças digitais dos pedidos</h2>
+                </div>
+
+                <div class="filters">
+                    <input
+                        type="text"
+                        id="pesquisaEntrega"
+                        placeholder="Pesquisar por entrega, pedido, cliente, software ou chave..."
+                    >
+
+                    <select id="filtroStatus">
+                        <option value="">Todas as entregas</option>
+                        <option value="AGUARDANDO_LIBERACAO">Aguardando liberação</option>
+                        <option value="ENVIADA_EMAIL">Enviada por e-mail</option>
+                        <option value="ATIVADA">Ativada</option>
+                        <option value="REVOGADA">Revogada</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Entrega</th>
+                                <th>Pedido</th>
+                                <th>Cliente</th>
+                                <th>Software</th>
+                                <th>Chave ESD / Telemetria</th>
+                                <th>Liberação</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaEntregas">
+                            <tr>
+                                <td colspan="8" style="text-align: center; color: #aaa;">Carregando entregas digitais...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="contadorEntregas" aria-live="polite"></p>
+
+            </section>
+
+        </section>
+
+        <footer>
+            © 2026 BackPack Tech - Área administrativa
+        </footer>
+
+    </main>
+
+    <!-- JANELA DE GERENCIAMENTO DA ENTREGA DIGITAL -->
+
+    <div class="modal" id="modalEntrega" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3 id="tituloModal">Entrega digital</h3>
+                <button type="button" id="fecharModal" class="btn-close" aria-label="Fechar">&times;</button>
+            </div>
+
+            <form id="formEntrega">
+
+                <p class="info"><strong>Pedido:</strong> <span id="infoPedido"></span></p>
+                <p class="info"><strong>Cliente:</strong> <span id="infoCliente"></span></p>
+                <p class="info"><strong>Software:</strong> <span id="infoSoftware"></span></p>
+                <p class="info"><strong>Telemetria (MongoDB):</strong> <span id="infoTelemetria"></span></p>
+
+                <label for="chaveAtivacao">Chave de ativação (ESD)</label>
+                <input type="text" id="chaveAtivacao" maxlength="120" required>
+
+                <label for="linkDownload">Link oficial de download</label>
+                <input type="url" id="linkDownload" required placeholder="https://downloads.backpacktech.com.br/...">
+
+                <div class="campos-data-duplos">
+                    <div class="campo-bloco">
+                        <label for="dataLiberacao">Data de liberação</label>
+                        <input type="date" id="dataLiberacao">
+                    </div>
+
+                    <div class="campo-bloco">
+                        <label for="dataExpiracao">Data de expiração (opcional)</label>
+                        <input type="date" id="dataExpiracao">
+                    </div>
+                </div>
+
+                <label for="responsavel">Responsável pela liberação (Log MongoDB)</label>
+                <select id="responsavel"></select>
+
+                <label for="statusEntrega">Status da licença</label>
+                <select id="statusEntrega" required>
+                    <option value="AGUARDANDO_LIBERACAO">Aguardando liberação</option>
+                    <option value="ENVIADA_EMAIL">Enviada por e-mail (Liberar para o cliente)</option>
+                    <option value="ATIVADA">Ativada (Liberada e ativa)</option>
+                    <option value="REVOGADA">Revogada (Bloquear acesso)</option>
+                </select>
+
+                <p class="nota-esd">
+                    Ao mudar para "Enviada por e-mail" ou "Ativada" em um pedido pago, a chave fica disponível imediatamente na aba "Minhas licenças" do cliente e o log é sincronizado no MongoDB Atlas.
+                </p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelar" class="btn-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-save" id="btnSalvarEntrega">
+                        Salvar alterações
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/verificar-sessao.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/entregas.js?v=4.8a"></script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #101114;
+    color: white;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #191a1e;
+    padding: 30px 18px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #292a30;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+    padding-left: 10px;
+}
+
+.logo span {
+    color: #0866ff;
+}
+
+.menu-title {
+    color: #777;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 0 10px 15px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-item {
+    text-decoration: none;
+    color: #aaa;
+    padding: 13px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    background: #0866ff;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.logout {
+    display: block;
+    color: #aaa;
+    text-decoration: none;
+    padding: 13px 12px;
+    font-size: 14px;
+}
+
+/* CONTEÚDO */
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    min-height: 100px;
+    padding: 25px 35px;
+    border-bottom: 1px solid #292a30;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h2 {
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.topbar p,
+.page-header p {
+    color: #888;
+    font-size: 13px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: #0866ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.user-info strong,
+.user-info small {
+    display: block;
+}
+
+.user-info strong {
+    font-size: 13px;
+}
+
+.user-info small {
+    color: #888;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* ÁREA DE ESTOQUE */
+
+.content {
+    padding: 35px;
+    flex: 1;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #191a1e;
+    border: 1px solid #292a30;
+    border-radius: 8px;
+    padding: 22px;
+}
+
+.card span {
+    display: block;
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.card strong {
+    font-size: 27px;
+}
+
+/* PESQUISA E FILTRO */
+
+.search-area {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-area input,
+.search-area select {
+    padding: 13px;
+    background: #191a1e;
+    border: 1px solid #303136;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+.search-area input {
+    width: 100%;
+    max-width: 400px;
+}
+
+.search-area select {
+    min-width: 180px;
+}
+
+.search-area input:focus,
+.search-area select:focus {
+    border-color: #0866ff;
+}
+
+/* TABELA */
+
+.table-container {
+    background: #191a1e;
+    border: 1px solid #292a30;
+    border-radius: 8px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th {
+    color: #888;
+    font-size: 12px;
+    font-weight: normal;
+    padding: 15px 10px;
+    border-bottom: 1px solid #303136;
+}
+
+td {
+    padding: 17px 10px;
+    font-size: 13px;
+    border-bottom: 1px solid #292a30;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+.disponivel {
+    background: #123b2b;
+    color: #22c55e;
+}
+
+.baixo {
+    background: #493b12;
+    color: #facc15;
+}
+
+.esgotado {
+    background: #451d23;
+    color: #fb7185;
+}
+
+.btn-edit {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #102b55;
+    color: #60a5fa;
+}
+
+#contadorEstoque {
+    color: #888;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.modal-content {
+    background: #191a1e;
+    border: 1px solid #303136;
+    border-radius: 9px;
+    width: 100%;
+    max-width: 430px;
+    padding: 25px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    font-size: 20px;
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+#formEstoque {
+    display: flex;
+    flex-direction: column;
+}
+
+#nomeProduto {
+    color: #60a5fa;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+#formEstoque label {
+    font-size: 13px;
+    margin: 12px 0 8px;
+}
+
+#formEstoque input {
+    padding: 12px;
+    background: #101114;
+    border: 1px solid #303136;
+    border-radius: 6px;
+    color: white;
+    outline: none;
+}
+
+#formEstoque input:focus {
+    border-color: #0866ff;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-cancel,
+.btn-save {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+}
+
+.btn-cancel {
+    background: #303136;
+}
+
+.btn-save {
+    background: #0866ff;
+}
+
+/* RODAPÉ */
+
+footer {
+    padding: 20px 35px;
+    color: #777;
+    font-size: 12px;
+    border-top: 1px solid #292a30;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 70px;
+        padding: 25px 10px;
+    }
+
+    .logo {
+        font-size: 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    .logo span {
+        font-size: 17px;
+    }
+
+    .menu-title,
+    .menu-item {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .main-content {
+        margin-left: 70px;
+        width: calc(100% - 70px);
+    }
+
+    .topbar {
+        padding: 20px;
+    }
+
+    .topbar h2 {
+        font-size: 17px;
+    }
+
+    .user-info strong,
+    .user-info small {
+        display: none;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        padding: 20px;
+    }
+}
+
+/* Ajustes do estoque digital integrado ao Supabase */
+.aviso-estoque {
+    color: #c7d2fe;
+    background: #172138;
+    border: 1px solid #263f69;
+    border-radius: 8px;
+    padding: 12px 15px;
+    line-height: 1.5;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+.dica-estoque { color: #92949d; font-size: 12px; margin-top: 10px; }
+.status.nao-configurado { background: #292b32; color: #bbb; }
+.status.inativo { background: #292b32; color: #b6bbc8; }
+.btn-edit:hover { background: #183c78; }
+.btn-edit:disabled, .btn-save:disabled { opacity: .55; cursor: wait; }
+#nomeProduto { line-height: 1.5; }
+@media(max-width:700px) { .modal-content { max-height: 90vh; overflow: auto; } }

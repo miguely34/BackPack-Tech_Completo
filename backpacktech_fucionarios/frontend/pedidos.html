@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - BackPack Tech</title>
+    <link rel="stylesheet" href="css/pedidos.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            BackPack <span>Tech</span>
+        </div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">
+                ⇦ Sair do sistema
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Gerenciamento de pedidos</h2>
+                <p>Consulte pedidos reais e acompanhe a situação de cada compra.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">F</div>
+                <div>
+                    <strong>Funcionário</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard">
+
+            <section class="cards">
+
+                <div class="card">
+                    <h3>Total de pedidos</h3>
+                    <p id="totalPedidos">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Aguardando pagamento</h3>
+                    <p id="aguardandoPagamento">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Marcados como pagos</h3>
+                    <p id="pagamentosAprovados">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Pedidos concluídos</h3>
+                    <p id="pedidosConcluidos">0</p>
+                </div>
+
+            </section>
+
+            <section class="content-box">
+
+                <div class="section-header">
+                    <h2>Lista de pedidos</h2>
+                </div>
+
+                <div class="filters">
+                    <input
+                        type="text"
+                        id="pesquisaPedido"
+                        placeholder="Pesquisar por código ou cliente..."
+                    >
+
+                    <select id="filtroStatus">
+                        <option value="">Todos os pedidos</option>
+                        <option value="PENDENTE">Aguardando pagamento</option>
+                        <option value="PAGO">Pago (registro manual)</option>
+                        <option value="CONCLUIDO">Concluído</option>
+                        <option value="CANCELADO">Cancelado</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código</th>
+                                <th>Cliente</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Itens</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaPedidos"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer>
+            © 2026 BackPack Tech - Área administrativa
+        </footer>
+
+    </main>
+
+    <script src="js/verificar-sessao.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/pedidos.js"></script>
+</body>
+</html>

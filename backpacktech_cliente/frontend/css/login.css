@@ -1,0 +1,373 @@
+
+/* =========================================
+   TELA DE LOGIN - BACKPACK TECH
+========================================= */
+
+.pagina-login {
+    min-height: 100vh;
+    background-color: #101114;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.login-container {
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* =========================================
+   LADO ESQUERDO
+========================================= */
+
+.login-banner {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 50px 10%;
+
+    background:
+        linear-gradient(
+            rgba(16, 17, 20, 0.75),
+            rgba(16, 17, 20, 0.95)
+        ),
+        url("../assets/images/banner.png");
+
+    background-size: cover;
+    background-position: center;
+
+    border-right: 1px solid #292a30;
+}
+
+/* LOGO */
+
+.login-logo {
+    color: white;
+
+    font-size: 26px;
+    font-weight: bold;
+
+    text-decoration: none;
+}
+
+.login-logo span {
+    color: #0866ff;
+}
+
+/* TEXTO */
+
+.login-banner-texto {
+    max-width: 500px;
+}
+
+.login-banner-texto .subtitulo {
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+}
+
+.login-banner-texto h1 {
+    font-size: 48px;
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+}
+
+.login-banner-texto h1 span {
+    color: #0866ff;
+}
+
+.login-banner-texto > p:last-child {
+    color: #b8b8b8;
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* COPYRIGHT */
+
+.login-copyright {
+    color: #777777;
+    font-size: 12px;
+}
+
+/* =========================================
+   LADO DIREITO
+========================================= */
+
+.login-formulario {
+    display: flex;
+    flex-direction: column;
+
+    padding: 40px 10%;
+}
+
+/* VOLTAR */
+
+.voltar-inicio {
+    color: #999999;
+
+    font-size: 13px;
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+.voltar-inicio:hover {
+    color: #0866ff;
+}
+
+/* CONTEÚDO */
+
+.login-form-conteudo {
+    width: 100%;
+    max-width: 420px;
+
+    margin: auto;
+}
+
+/* TÍTULO */
+
+.login-titulo {
+    margin-bottom: 35px;
+}
+
+.login-titulo h2 {
+    color: white;
+
+    font-size: 30px;
+
+    margin-bottom: 12px;
+}
+
+.login-titulo p {
+    color: #999999;
+
+    font-size: 14px;
+}
+
+/* CAMPOS */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 22px;
+}
+
+.campo label {
+    color: #d5d5d5;
+
+    font-size: 13px;
+}
+
+.campo input {
+    width: 100%;
+    height: 48px;
+
+    background-color: #191a1e;
+
+    border: 1px solid #33343a;
+    border-radius: 6px;
+
+    padding: 0 15px;
+
+    color: white;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.campo input:focus {
+    border-color: #0866ff;
+
+    box-shadow: 0 0 0 2px rgba(8, 102, 255, 0.15);
+}
+
+.campo input::placeholder {
+    color: #707078;
+}
+
+/* OPÇÕES */
+
+.login-opcoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 5px 0 25px;
+
+    font-size: 12px;
+}
+
+.lembrar {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: #999999;
+}
+
+.lembrar input {
+    accent-color: #0866ff;
+
+    cursor: pointer;
+}
+
+.esqueci-senha {
+    color: #0866ff;
+
+    text-decoration: none;
+}
+
+/* BOTÃO */
+
+.btn-login-submit {
+    width: 100%;
+    height: 48px;
+
+    background-color: #0866ff;
+
+    border: none;
+    border-radius: 6px;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn-login-submit:hover {
+    background-color: #004dcc;
+}
+
+/* CADASTRO */
+
+.login-cadastro {
+    text-align: center;
+
+    margin-top: 30px;
+}
+
+.login-cadastro p {
+    color: #999999;
+
+    font-size: 13px;
+}
+
+.login-cadastro a {
+    color: #0866ff;
+
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* SEGURANÇA */
+
+.login-seguranca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-top: 45px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #292a30;
+}
+
+.login-seguranca span {
+    font-size: 15px;
+}
+
+.login-seguranca p {
+    color: #777777;
+
+    font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-banner {
+        display: none;
+    }
+
+    .login-formulario {
+        min-height: 100vh;
+
+        padding: 35px 8%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .login-titulo h2 {
+        font-size: 25px;
+    }
+
+    .login-opcoes {
+        font-size: 11px;
+    }
+
+}
+
+/* =========================================
+   CADASTRO DE CLIENTES
+========================================= */
+
+.cadastro-termos {
+    margin: 5px 0 25px;
+
+    color: #999999;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.cadastro-termos input {
+    accent-color: #0866ff;
+    cursor: pointer;
+}
+
+.cadastro-termos a {
+    color: #0866ff;
+    text-decoration: none;
+}
+
+#formCadastro .campo {
+    margin-bottom: 18px;
+}
+
+/* CADASTRO RESPONSIVO */
+
+@media (max-width: 900px) {
+
+    #formCadastro .campo {
+        margin-bottom: 20px;
+    }
+
+}

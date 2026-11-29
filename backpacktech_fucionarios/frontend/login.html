@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Funcionários | BackPack Tech</title>
+   <link rel="stylesheet" href="css/login.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+
+    <main class="login-container">
+
+        <section class="banner">
+            <div class="banner-content">
+                <h2>BackPack <span>Tech</span></h2>
+
+                <p class="subtitle">SUA LOJA DE SOFTWARES DIGITAIS</p>
+
+                <h1>
+                    Tecnologia que<br>
+                    simplifica sua vida.
+                </h1>
+
+                <p class="description">
+                    Área exclusiva para gerenciamento da BackPack Tech.
+                </p>
+
+                <small>© 2026 BackPack Tech - Todos os direitos reservados.</small>
+            </div>
+        </section>
+
+        <section class="login-area">
+
+            <div class="login-box">
+
+                <h2>Área dos funcionários</h2>
+                <p class="login-description">
+                    Entre com suas credenciais para continuar.
+                </p>
+
+                <form id="loginForm">
+
+                    <label for="email">E-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+
+                    <label for="senha">Senha</label>
+
+                    <div class="password-container">
+                        <input
+                            type="password"
+                            id="senha"
+                            placeholder="Digite sua senha"
+                            minlength="6"
+                            required
+                        >
+
+                        <button type="button" id="togglePassword">
+                            Mostrar
+                        </button>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Entrar
+                    </button>
+
+                    <p id="mensagem"></p>
+
+                </form>
+
+                <div class="footer">
+                    BackPack Tech | Acesso administrativo
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

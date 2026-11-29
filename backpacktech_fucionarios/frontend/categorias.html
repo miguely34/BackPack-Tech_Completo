@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorias | BackPack Tech</title>
+    <link rel="stylesheet" href="css/categorias.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">BackPack <span>Tech</span></div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">⇦ Sair do sistema</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Gerenciamento de categorias</h2>
+                <p>Organize as categorias dos produtos da loja.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">F</div>
+                <div>
+                    <strong>Funcionário</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="page-header">
+                <div>
+                    <h3>Categorias cadastradas</h3>
+                    <p>Cadastre, edite e organize as categorias disponíveis na loja.</p>
+                </div>
+
+                <button class="btn-add" id="btnNovaCategoria">
+                    + Nova categoria
+                </button>
+            </div>
+
+            <div class="search-area">
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Pesquisar categoria..."
+                >
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome da categoria</th>
+                            <th>Descrição</th>
+                            <th>Produtos vinculados</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaCategorias"></tbody>
+                </table>
+            </div>
+
+            <p id="contadorCategorias" aria-live="polite"></p>
+            <p class="aviso-categorias">Categorias com produtos vinculados não podem ser excluídas.</p>
+
+        </section>
+
+        <footer>
+            © 2026 BackPack Tech - Área administrativa
+        </footer>
+
+    </main>
+
+    <!-- MODAL -->
+
+    <div class="modal" id="modalCategoria">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3 id="tituloModal">Nova categoria</h3>
+                <button id="fecharModal" class="btn-close">&times;</button>
+            </div>
+
+            <form id="formCategoria">
+
+                <label for="nome">Nome da categoria</label>
+                <input
+                    type="text"
+                    id="nome"
+                    required
+                    maxlength="80"
+                    placeholder="Ex: Sistemas operacionais"
+                >
+
+                <label for="descricao">Descrição</label>
+                <textarea
+                    id="descricao"
+                    rows="4"
+                    maxlength="250"
+                    placeholder="Descreva a categoria..."
+                ></textarea>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelar" class="btn-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-save">
+                        Salvar categoria
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/verificar-sessao.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/categorias.js"></script>
+</body>
+</html>

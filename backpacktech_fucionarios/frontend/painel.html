@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo | BackPack Tech</title>
+    <link rel="stylesheet" href="css/painel.css">
+    <style>body { visibility: hidden; }</style>
+    
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    <script src="js/verificar-sessao.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">BackPack <span>Tech</span></div>
+        <p class="menu-title">MENU PRINCIPAL</p>
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="clientes.html" class="menu-item">♧ Clientes</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">⇦ Sair do sistema</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2>Painel administrativo</h2>
+                <p>Acompanhe a movimentação da BackPack Tech.</p>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="avatarFuncionario">F</div>
+                <div>
+                    <strong id="nomeFuncionario">Funcionário</strong>
+                    <small>Área administrativa</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard">
+            <div class="dashboard-heading">
+                <div>
+                    <h3>Visão geral da loja</h3>
+                    <p class="section-description">Indicadores atualizados a partir do Supabase.</p>
+                </div>
+                <button class="btn-refresh" id="atualizarPainel" type="button">↻ Atualizar dados</button>
+            </div>
+
+            <p class="mensagem-painel" id="mensagemPainel" aria-live="polite">Carregando dados da loja...</p>
+
+            <div class="cards" aria-label="Indicadores principais">
+                <article class="card">
+                    <div class="card-icon">▣</div>
+                    <p>Produtos ativos</p>
+                    <h2 id="produtosAtivos">—</h2>
+                    <small id="totalProdutos">Total de produtos cadastrados: —</small>
+                </article>
+                <article class="card">
+                    <div class="card-icon">🛒</div>
+                    <p>Total de pedidos</p>
+                    <h2 id="totalPedidos">—</h2>
+                    <small>Inclui pedidos pendentes e cancelados</small>
+                </article>
+                <article class="card">
+                    <div class="card-icon">♙</div>
+                    <p>Clientes cadastrados</p>
+                    <h2 id="totalClientes">—</h2>
+                    <small>Registros da tabela de clientes</small>
+                </article>
+                <article class="card">
+                    <div class="card-icon">R$</div>
+                    <p>Valor dos pedidos pagos e concluídos</p>
+                    <h2 id="valorPago" class="valor-card">—</h2>
+                    <small>Pedidos com status PAGO ou CONCLUIDO</small>
+                </article>
+            </div>
+
+            <div class="aviso-financeiro">
+                <span aria-hidden="true">ⓘ</span>
+                Este valor usa os status definidos no sistema. Não representa confirmação de recebimento bancário.
+            </div>
+
+            <section class="situacao-section" aria-labelledby="tituloSituacao">
+                <div class="section-title-row">
+                    <div>
+                        <h3 id="tituloSituacao">Situação dos pedidos</h3>
+                        <p>Distribuição por status cadastrado.</p>
+                    </div>
+                    <a class="link-secundario" href="pedidos.html">Gerenciar pedidos</a>
+                </div>
+                <div class="status-grid">
+                    <div class="status-card"><span class="status-dot pending-dot"></span><span>Pendentes</span><strong id="pedidosPendentes">—</strong></div>
+                    <div class="status-card"><span class="status-dot paid-dot"></span><span>Pagos</span><strong id="pedidosPagos">—</strong></div>
+                    <div class="status-card"><span class="status-dot approved-dot"></span><span>Concluídos</span><strong id="pedidosConcluidos">—</strong></div>
+                    <div class="status-card"><span class="status-dot canceled-dot"></span><span>Cancelados</span><strong id="pedidosCancelados">—</strong></div>
+                </div>
+            </section>
+
+            <section class="orders-section" aria-labelledby="tituloRecentes">
+                <div class="section-title-row">
+                    <div>
+                        <h3 id="tituloRecentes">Pedidos recentes</h3>
+                        <p>Últimos oito pedidos registrados na loja.</p>
+                    </div>
+                    <a class="link-secundario" href="pedidos.html">Ver todos</a>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Cliente</th>
+                                <th>Produtos</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaPedidosRecentes">
+                            <tr><td colspan="6" class="tabela-vazia">Carregando pedidos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="atualizado-em" id="atualizadoEm" aria-live="polite"></p>
+            </section>
+        </section>
+
+        <footer>© 2026 BackPack Tech - Área administrativa</footer>
+    </main>
+
+    <script src="js/menu.js"></script>
+    <script src="js/painel.js"></script>
+</body>
+</html>

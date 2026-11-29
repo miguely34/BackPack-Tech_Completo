@@ -1,0 +1,170 @@
+<script src="js/verificar-sessao.js"></script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque | BackPack Tech</title>
+    <link rel="stylesheet" href="css/estoque.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">BackPack <span>Tech</span></div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">⇦ Sair do sistema</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Gerenciamento de estoque</h2>
+                <p>Controle o saldo de licenças digitais disponíveis para os softwares.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">F</div>
+                <div>
+                    <strong>Funcionário</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+            <p class="aviso-estoque">Este estoque é registrado manualmente. Não representa chaves de ativação reais e ainda não é baixado automaticamente nas compras.</p>
+
+            <div class="page-header">
+                <div>
+                    <h3>Controle de estoque</h3>
+                    <p>Visualize a quantidade configurada de licenças por produto e atualize o estoque mínimo.</p>
+                </div>
+            </div>
+
+            <div class="cards">
+
+                <div class="card">
+                    <span>Total de produtos</span>
+                    <strong id="totalProdutos">0</strong>
+                </div>
+
+                <div class="card">
+                    <span>Licenças disponíveis</span>
+                    <strong id="totalDisponivel">0</strong>
+                </div>
+
+                <div class="card">
+                    <span>Estoque baixo</span>
+                    <strong id="totalBaixo">0</strong>
+                </div>
+
+                <div class="card">
+                    <span>Produtos esgotados</span>
+                    <strong id="totalEsgotado">0</strong>
+                </div>
+
+            </div>
+
+            <div class="search-area">
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Pesquisar produto..."
+                >
+
+                <select id="filtroStatus">
+                    <option value="todos">Todos os status</option>
+                    <option value="disponivel">Disponível</option>
+                    <option value="baixo">Estoque baixo</option>
+                    <option value="esgotado">Esgotado</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Produto</th>
+                            <th>Quantidade</th>
+                            <th>Estoque mínimo</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaEstoque"></tbody>
+                </table>
+            </div>
+
+            <p id="contadorEstoque"></p>
+            <p class="dica-estoque">Produtos ainda não configurados aparecem com zero licenças até você informar uma quantidade.</p>
+
+        </section>
+
+        <footer>
+            © 2026 BackPack Tech - Área administrativa
+        </footer>
+
+    </main>
+
+    <!-- MODAL DE ATUALIZAÇÃO DE LICENÇAS -->
+
+    <div class="modal" id="modalEstoque">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3>Atualizar estoque</h3>
+                <button id="fecharModal" class="btn-close">&times;</button>
+            </div>
+
+            <form id="formEstoque">
+
+                <p id="nomeProduto"></p>
+
+                <label for="quantidade">Licenças disponíveis</label>
+                <input type="number" id="quantidade" min="0" max="1000000" step="1" required>
+
+                <label for="minimo">Estoque mínimo</label>
+                <input type="number" id="minimo" min="0" max="1000000" step="1" required>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelar" class="btn-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-save">
+                        Salvar alterações
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+    
+    <script src="js/menu.js"></script>
+    <script src="js/estoque.js"></script>
+</body>
+</html>

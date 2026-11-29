@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - BackPack Tech</title>
+    <link rel="stylesheet" href="css/clientes.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">BackPack <span>Tech</span></div>
+        <p class="menu-title">MENU PRINCIPAL</p>
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="clientes.html" class="menu-item">♧ Clientes</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">⇦ Sair do sistema</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h2>Gerenciamento de clientes</h2>
+                <p>Consulte e atualize os dados cadastrais dos clientes.</p>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar">F</div>
+                <div><strong>Funcionário</strong><small>Administrador</small></div>
+            </div>
+        </header>
+
+        <section class="dashboard">
+            <section class="cards">
+                <div class="card"><h3>Total de clientes</h3><p id="totalClientes">0</p></div>
+                <div class="card"><h3>Com telefone</h3><p id="comTelefone">0</p></div>
+                <div class="card"><h3>Sem telefone</h3><p id="semTelefone">0</p></div>
+                <div class="card"><h3>Encontrados na pesquisa</h3><p id="totalFiltrados">0</p></div>
+            </section>
+            <section class="content-box">
+                <div class="section-header">
+                    <div><h2>Clientes cadastrados</h2>
+                    <p>Os dados vêm diretamente do Supabase.</p></div>
+                </div>
+                <div class="filters">
+                    <input id="pesquisaCliente" type="search"
+                        placeholder="Pesquisar por nome, e-mail ou CPF..."
+                        aria-label="Pesquisar clientes">
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr>
+                            <th>Nome</th><th>CPF</th><th>E-mail</th><th>Telefone</th><th>Ações</th>
+                        </tr></thead>
+                        <tbody id="listaClientes"><tr><td colspan="5">Carregando...</td></tr></tbody>
+                    </table>
+                </div>
+                <p id="contadorClientes" aria-live="polite"></p>
+            </section>
+        </section>
+        <footer>© 2026 BackPack Tech - Área administrativa</footer>
+    </main>
+
+    <div class="modal" id="modalCliente" role="dialog" aria-modal="true" aria-labelledby="tituloModalCliente">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="tituloModalCliente">Dados do cliente</h3>
+                <button type="button" id="fecharModalCliente" class="btn-close" aria-label="Fechar">&times;</button>
+            </div>
+            <form id="formCliente">
+                <div class="campo-cliente">
+                    <label for="cpfCliente">CPF (não pode ser alterado)</label>
+                    <input id="cpfCliente" type="text" disabled>
+                </div>
+                <div class="campo-cliente">
+                    <label for="nomeCliente">Nome completo</label>
+                    <input id="nomeCliente" type="text" maxlength="255" required>
+                </div>
+                <div class="campo-cliente">
+                    <label for="emailCliente">E-mail</label>
+                    <input id="emailCliente" type="email" maxlength="254" required>
+                </div>
+                <div class="campo-cliente">
+                    <label for="telefoneCliente">Telefone</label>
+                    <input id="telefoneCliente" type="tel" maxlength="20" placeholder="(00) 00000-0000">
+                </div>
+                <p class="modal-nota">A senha e o CPF não podem ser alterados nesta tela.</p>
+                <div class="modal-actions">
+                    <button type="button" id="cancelarCliente" class="btn-cancel">Fechar</button>
+                    <button type="submit" id="salvarCliente" class="btn-save">Salvar alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/verificar-sessao.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/clientes.js"></script>
+</body>
+</html>

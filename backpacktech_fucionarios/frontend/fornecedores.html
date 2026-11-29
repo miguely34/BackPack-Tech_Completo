@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fornecedores | BackPack Tech</title>
+    <link rel="stylesheet" href="css/fornecedores.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">BackPack <span>Tech</span></div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="clientes.html" class="menu-item">♧ Clientes</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">⇦ Sair do sistema</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Gerenciamento de fornecedores</h2>
+                <p>Cadastre e gerencie os fornecedores da loja.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">F</div>
+                <div>
+                    <strong>Funcionário</strong>
+                    <small id="perfilFornecedorLabel">Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="page-header">
+                <div>
+                    <h3>Fornecedores cadastrados</h3>
+                    <p>Consulte os fornecedores e acompanhe seus produtos.</p>
+                </div>
+
+                <button class="btn-add" id="btnNovoFornecedor" hidden>
+                    + Novo fornecedor
+                </button>
+            </div>
+
+            <div class="search-area">
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Pesquisar fornecedor..."
+                >
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fornecedor</th>
+                            <th>CNPJ</th>
+                            <th>E-mail</th>
+                            <th>Telefone</th>
+                            <th>Produtos vinculados</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaFornecedores"></tbody>
+                </table>
+            </div>
+
+            <p id="contadorFornecedores"></p>
+            <p id="avisoPermissao" class="aviso-permissao" hidden>Modo consulta: somente administradores podem cadastrar, editar ou excluir fornecedores.</p>
+
+        </section>
+
+        <footer>
+            © 2026 BackPack Tech - Área administrativa
+        </footer>
+
+    </main>
+
+    <!-- MODAL DE CADASTRO E EDIÇÃO -->
+
+    <div class="modal" id="modalFornecedor">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3 id="tituloModal">Novo fornecedor</h3>
+                <button type="button" id="fecharModal" class="btn-close" aria-label="Fechar janela">&times;</button>
+            </div>
+
+            <form id="formFornecedor">
+                <div class="campo-fornecedor">
+                    <label for="nome">Nome do fornecedor</label>
+                    <input type="text" id="nome" maxlength="120" required placeholder="Nome da empresa">
+                </div>
+                <div class="campo-fornecedor">
+                    <label for="cnpj">CNPJ</label>
+                    <input type="text" id="cnpj" maxlength="18" inputmode="numeric" placeholder="00.000.000/0000-00">
+                </div>
+                <div class="campo-fornecedor">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" maxlength="150" required placeholder="contato@empresa.com">
+                </div>
+                <div class="campo-fornecedor">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" maxlength="20" placeholder="(00) 00000-0000">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelar" class="btn-cancel">Cancelar</button>
+                    <button type="submit" class="btn-save">Salvar fornecedor</button>
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/verificar-sessao.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/fornecedores.js"></script>
+</body>
+</html>

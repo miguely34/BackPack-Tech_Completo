@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combos Empresariais - BackPack Tech</title>
+    <link rel="stylesheet" href="css/combos.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            BackPack <span>Tech</span>
+        </div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">
+                ⇦ Sair do sistema
+            </a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Combos Empresariais</h2>
+                <p>Consulte solicitações de compras corporativas.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">F</div>
+                <div>
+                    <strong>Funcionário</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard bpt-combos-admin">
+            <section class="cards" aria-label="Indicadores gerais de combos">
+                <div class="card"><h3>Total de solicitações</h3><p id="comboTotal">—</p></div>
+                <div class="card"><h3>Aguardando análise</h3><p id="comboPendente">—</p></div>
+                <div class="card"><h3>Aprovados</h3><p id="comboAprovado">—</p></div>
+                <div class="card"><h3>Recusados</h3><p id="comboRecusado">—</p></div>
+            </section>
+            <section class="content-box">
+                <div class="section-header combo-header"><div><h2>Solicitações empresariais</h2><p>Consulte as empresas e os softwares solicitados.</p></div><button id="comboAtualizar" type="button">Atualizar</button></div>
+                <form class="filters" id="comboFiltros">
+                    <label>Pesquisar<input id="comboBuscaAdmin" type="search" placeholder="Empresa, CNPJ ou protocolo..." maxlength="200"></label>
+                    <label>Status<select id="comboStatusAdmin"><option value="">Todos os status</option><option value="AGUARDANDO_ANALISE">Aguardando análise</option><option value="APROVADO">Aprovado</option><option value="RECUSADO">Recusado</option><option value="AGUARDANDO_PAGAMENTO">Aguardando pagamento</option><option value="PAGO">Pago</option><option value="CONCLUIDO">Concluído</option><option value="CANCELADO">Cancelado</option></select></label>
+                    <button type="submit">Pesquisar</button><button type="button" id="comboLimpar">Limpar</button>
+                </form>
+                <p id="comboMensagem" role="status" aria-live="polite">Carregando solicitações...</p>
+                <div class="table-container"><table><thead><tr><th>Protocolo</th><th>Empresa / CNPJ</th><th>Data</th><th>Licenças</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody id="comboLista"></tbody></table></div>
+                <div class="combo-paginacao"><button id="comboAnterior" type="button" disabled>Anterior</button><span id="comboPagina">—</span><button id="comboProxima" type="button" disabled>Próxima</button></div>
+            </section>
+        </section>
+        <dialog id="comboDetalhes" class="combo-detalhes" aria-labelledby="comboDetalhesTitulo">
+            <div class="combo-header"><h2 id="comboDetalhesTitulo">Detalhes do combo</h2><form method="dialog"><button type="submit" aria-label="Fechar detalhes">Fechar ×</button></form></div>
+            <div id="comboDetalhesCorpo" aria-live="polite"></div>
+        </dialog>
+
+        <footer>
+            © 2026 BackPack Tech - Área administrativa
+        </footer>
+
+    </main>
+
+    <script src="js/verificar-sessao.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/combos.js"></script>
+</body>
+</html>

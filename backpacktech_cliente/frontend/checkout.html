@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finalizar compra | BackPack Tech</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <link rel="stylesheet" href="css/cabecalho.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="cliente"></script>
+    </head>
+
+<body>
+
+    <header class="bt-header">
+        <div class="bt-header-inner">
+            <a href="index.html" class="bt-logo">BackPack <span>Tech</span></a>
+            <nav class="bt-nav" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="index.html#categorias">Categorias</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="combos.html">Combos Empresariais</a>
+            </nav>
+            <div class="bt-actions">
+                <a href="login.html" class="bt-login" id="botaoEntrar">Entrar</a>
+                <a href="carrinho.html" class="bt-cart">🛒 Carrinho</a>
+                <a href="minha-conta.html" class="bt-account" id="contaUsuario" hidden>
+                    <span class="bt-avatar" id="avatarUsuario">U</span>
+                    <span id="nomeUsuario">Minha conta</span>
+                </a>
+                <button type="button" class="bt-logout" id="botaoSair" hidden>Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="checkout-container">
+
+        <h1>Finalizar compra</h1>
+        <p class="checkout-subtitulo">
+            Confira seu pedido e informe seus dados para continuar.
+        </p>
+
+        <div id="checkout-vazio" class="checkout-vazio" hidden>
+            <h2>Nenhum produto no pedido</h2>
+            <p>Adicione produtos ao carrinho antes de finalizar sua compra.</p>
+            <a href="produtos.html">Ver produtos</a>
+        </div>
+
+        <div id="checkout-conteudo" class="checkout-layout">
+
+            <section class="checkout-formulario">
+
+                <form id="form-checkout">
+
+                    <div class="checkout-card">
+                        <h2>1. Dados do cliente</h2>
+
+                        <div class="campo">
+                            <label for="nome">Nome completo</label>
+                            <input type="text" id="nome" required
+                                placeholder="Digite seu nome completo">
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" required
+                                placeholder="seuemail@exemplo.com">
+                        </div>
+
+                        <div class="campos-duplos">
+
+                            <div class="campo">
+                                <label for="cpf">CPF</label>
+                                <input type="text" id="cpf" required
+                                    placeholder="000.000.000-00"
+                                    maxlength="14">
+                            </div>
+
+                            <div class="campo">
+                                <label for="telefone">Telefone</label>
+                                <input type="tel" id="telefone" required
+                                    placeholder="(00) 00000-0000">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-card">
+                        <h2>2. Forma de pagamento</h2>
+
+                        <label class="opcao-pagamento">
+                            <input type="radio" name="pagamento"
+                                value="PIX" required>
+                            <span>
+                                <strong>PIX</strong>
+                                <small>Confirmação instantânea com código copia e cola</small>
+                            </span>
+                        </label>
+
+                        <label class="opcao-pagamento">
+                            <input type="radio" name="pagamento"
+                                value="CARTAO_CREDITO">
+                            <span>
+                                <strong>Cartão de crédito</strong>
+                                <small>Aprovação rápida no cartão de crédito</small>
+                            </span>
+                        </label>
+
+                        <label class="opcao-pagamento">
+                            <input type="radio" name="pagamento"
+                                value="CARTAO_DEBITO">
+                            <span>
+                                <strong>Cartão de débito</strong>
+                                <small>Débito direto à vista</small>
+                            </span>
+                        </label>
+
+                        <p class="aviso-pagamento">
+                            Ao clicar em "Continuar para confirmação", você poderá revisar o pedido e confirmar o pagamento na hora ou deixá-lo pendente para confirmar depois em Minha Conta.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-confirmar">
+                        Continuar para confirmação
+                    </button>
+
+                </form>
+
+            </section>
+
+            <aside class="checkout-resumo">
+
+                <h2>Resumo do pedido</h2>
+
+                <div id="checkout-produtos"></div>
+
+                <div class="checkout-total">
+                    <span>Total</span>
+                    <strong id="checkout-total">R$ 0,00</strong>
+                </div>
+
+                <a href="carrinho.html" class="voltar-carrinho">
+                    Voltar ao carrinho
+                </a>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script src="js/checkout.js"></script>
+    <script src="js/usuario-cabecalho.js"></script>
+</body>
+</html>

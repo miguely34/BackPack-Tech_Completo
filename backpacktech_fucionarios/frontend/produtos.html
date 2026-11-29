@@ -1,0 +1,214 @@
+<script src="js/verificar-sessao.js"></script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos | BackPack Tech</title>
+    <link rel="stylesheet" href="css/produtos.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">BackPack <span>Tech</span></div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">⇦ Sair do sistema</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Gerenciamento de produtos</h2>
+                <p>Cadastre e gerencie os produtos da loja.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">F</div>
+                <div>
+                    <strong>Funcionário</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="page-header">
+                <div>
+                    <h3>Produtos cadastrados</h3>
+                    <p>Gerencie os softwares disponíveis na loja.</p>
+                </div>
+
+                <button class="btn-add" id="btnNovoProduto">
+                    + Novo produto
+                </button>
+            </div>
+
+            <div class="search-area">
+                <input
+                    type="text"
+                    id="pesquisa"
+                    placeholder="Pesquisar produto..."
+                >
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Validade</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaProdutos">
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="contadorProdutos"></p>
+
+        </section>
+
+        <footer>
+            © 2026 BackPack Tech - Área administrativa
+        </footer>
+
+    </main>
+
+<!-- MODAL DE CADASTRO DE PRODUTOS -->
+
+<div class="modal" id="modalProduto">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h3 id="tituloModal">Novo produto</h3>
+
+            <button
+                type="button"
+                id="fecharModal"
+                class="btn-close">
+                &times;
+            </button>
+        </div>
+
+        <form id="formProduto">
+
+            <div class="campo-produto">
+                <label for="nome">Nome do produto</label>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Ex: Windows 11 Pro"
+                    required>
+            </div>
+
+            <div class="campo-produto">
+                <label for="descricao">Descrição</label>
+                <input
+                    type="text"
+                    id="descricao"
+                    placeholder="Descreva o software">
+            </div>
+
+            <div class="campo-produto">
+                <label for="categoria">Categoria</label>
+
+                <select id="categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="1">Sistemas Operacionais</option>
+                    <option value="2">Segurança e Antivírus</option>
+                    <option value="3">Produtividade e Office</option>
+                    <option value="4">Design e Engenharia</option>
+                </select>
+            </div>
+
+            <div class="campo-produto">
+                <label for="fornecedor">Fornecedor</label>
+
+                <select id="fornecedor" required>
+                    <option value="">Selecione um fornecedor</option>
+                    <option value="1">Microsoft Brasil Licenciamento</option>
+                    <option value="2">Kaspersky Lab Distribuidora</option>
+                    <option value="3">Adobe &amp; DevTools Corp</option>
+                </select>
+            </div>
+
+            <div class="campo-produto">
+                <label for="preco">Preço (R$)</label>
+                <input
+                    type="number"
+                    id="preco"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Ex: 499.90"
+                    required>
+            </div>
+
+            <!-- BPT ETAPA 3 -->
+            <div class="campo-produto bpt-foto-campo">
+                <label for="fotoProduto">Foto do produto (opcional)</label>
+                <div class="bpt-foto-preview">
+                    <img id="previewFotoProduto" alt="Prévia da foto" hidden>
+                    <span id="textoFotoProduto">Nenhuma foto selecionada</span>
+                </div>
+                <input type="file" id="fotoProduto" accept="image/jpeg,image/png,image/webp">
+                <small>JPG, PNG ou WebP • até 5 MB • sem foto, a capa automática será usada.</small>
+                <button type="button" id="removerFotoProduto" class="btn-cancel" hidden>Remover foto</button>
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelar"
+                    class="btn-cancel">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-save">
+                    Salvar produto
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    <script src="js/menu.js"></script>
+    <script src="js/produtos.js"></script>
+    <script src="js/categorias-produtos.js"></script>
+</body>
+</html>

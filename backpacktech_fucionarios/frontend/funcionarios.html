@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionários - BackPack Tech</title>
+    <link rel="stylesheet" href="css/funcionarios.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="funcionarios"></script>
+    </head>
+<body>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            BackPack <span>Tech</span>
+        </div>
+
+        <p class="menu-title">MENU PRINCIPAL</p>
+
+        <nav>
+            <a href="painel.html" class="menu-item">▦ Painel</a>
+            <a href="produtos.html" class="menu-item">▣ Produtos</a>
+            <a href="categorias.html" class="menu-item">▤ Categorias</a>
+            <a href="fornecedores.html" class="menu-item">♧ Fornecedores</a>
+            <a href="estoque.html" class="menu-item">▥ Estoque</a>
+            <a href="pedidos.html" class="menu-item">🛒 Pedidos</a>
+            <a href="clientes.html" class="menu-item">♧ Clientes</a>
+            <a href="entregas.html" class="menu-item">▣ Entregas</a>
+            <a href="funcionarios.html" class="menu-item">♙ Funcionários</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html" class="logout">⇦ Sair do sistema</a>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Gerenciamento de funcionários</h2>
+                <p>Cadastre e gerencie a equipe da BackPack Tech direto no Supabase.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">F</div>
+                <div>
+                    <strong>Funcionário</strong>
+                    <small>Administrador</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="dashboard">
+
+            <section class="cards">
+
+                <div class="card">
+                    <h3>Total de colaboradores</h3>
+                    <p id="totalFuncionarios">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Colaboradores ativos</h3>
+                    <p id="totalAtivos">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Colaboradores inativos</h3>
+                    <p id="totalInativos">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Atendentes (Suporte)</h3>
+                    <p id="totalAtendentes">0</p>
+                </div>
+
+            </section>
+
+            <section class="content-box">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Equipe cadastrada</h2>
+                        <p id="subtituloHierarquia">Carregando permissões da hierarquia...</p>
+                    </div>
+
+                    <button type="button" class="btn-add" id="btnNovoFuncionario">
+                        + Novo funcionário
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <input
+                        type="text"
+                        id="pesquisa"
+                        placeholder="Pesquisar por nome, login, e-mail ou cargo..."
+                    >
+
+                    <select id="filtroCargo">
+                        <option value="">Todos os cargos</option>
+                        <option value="ADMINISTRADOR">Administrador</option>
+                        <option value="GERENTE">Gerente</option>
+                        <option value="FUNCIONARIO">Funcionário</option>
+                        <option value="ATENDENTE">Atendente (Suporte)</option>
+                    </select>
+
+                    <select id="filtroStatus">
+                        <option value="">Todos os status</option>
+                        <option value="Ativo">Ativo</option>
+                        <option value="Inativo">Inativo</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nome / Login</th>
+                                <th>Cargo</th>
+                                <th>E-mail</th>
+                                <th>Telefone</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="listaFuncionarios">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #aaa;">Carregando funcionários...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="contadorFuncionarios" aria-live="polite"></p>
+
+            </section>
+
+        </section>
+
+        <footer>
+            © 2026 BackPack Tech - Área administrativa
+        </footer>
+
+    </main>
+
+    <!-- JANELA DE CADASTRO E EDIÇÃO -->
+
+    <div class="modal" id="modalFuncionario" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h3 id="tituloModal">Novo funcionário</h3>
+                <button type="button" id="fecharModal" class="btn-close" aria-label="Fechar">&times;</button>
+            </div>
+
+            <form id="formFuncionario">
+
+                <label for="nome">Nome completo</label>
+                <input
+                    type="text"
+                    id="nome"
+                    maxlength="120"
+                    required
+                    placeholder="Ex: Maria Oliveira"
+                >
+
+                <label for="loginUsuario">Login de usuário</label>
+                <input
+                    type="text"
+                    id="loginUsuario"
+                    maxlength="50"
+                    required
+                    placeholder="Ex: maria_oliveira"
+                >
+
+                <label for="cargo">Cargo (Hierarquia)</label>
+                <select id="cargo" required>
+                    <option value="">Selecione o cargo</option>
+                </select>
+
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    maxlength="150"
+                    required
+                    placeholder="nome@backpacktech.com"
+                >
+
+                <label for="telefone">Telefone</label>
+                <input
+                    type="tel"
+                    id="telefone"
+                    maxlength="20"
+                    placeholder="(81) 99999-0000"
+                >
+
+                <label for="senha" id="labelSenha">Senha inicial (mínimo 6 caracteres)</label>
+                <input
+                    type="password"
+                    id="senha"
+                    minlength="6"
+                    placeholder="Digite uma senha segura"
+                >
+
+                <label for="status">Status</label>
+                <select id="status">
+                    <option value="Ativo">Ativo</option>
+                    <option value="Inativo">Inativo</option>
+                </select>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelar" class="btn-cancel">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-save" id="btnSalvarFuncionario">
+                        Salvar funcionário
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="js/verificar-sessao.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/funcionarios.js"></script>
+</body>
+</html>

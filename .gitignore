@@ -1,0 +1,64 @@
+# ==========================================
+# BackPack Tech - Gitignore
+# ==========================================
+
+# Credenciais e variaveis de ambiente
+.env
+.env.*
+*.env
+!.env.example
+
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Cache do Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Cache de testes
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Arquivos de log
+*.log
+logs/
+
+# Backups das etapas de desenvolvimento
+backup_etapa*/
+.git_backup/
+
+# Instaladores temporarios
+instalar_etapa*.py
+
+# Configuracoes locais dos editores
+.vscode/
+.idea/
+
+# Arquivos temporarios
+*.tmp
+*.bak
+*.swp
+
+# Arquivos do Windows e macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Dependencias JavaScript
+node_modules/
+
+# Arquivos compactados de backup
+*.zip
+*.rar
+*.7z
+
+# Certificados e chaves privadas
+*.pem
+*.key
+*.p12
+*.pfx

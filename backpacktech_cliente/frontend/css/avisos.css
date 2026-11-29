@@ -1,0 +1,29 @@
+/* BackPack Tech | notificações e confirmações */
+.bpt-avisos, .bpt-confirmacao { font-family: Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.5; color: #f1f5f9; color-scheme: dark; }
+.bpt-avisos *, .bpt-confirmacao * { box-sizing: border-box; }
+.bpt-avisos { position: fixed; top: 22px; right: 22px; width: min(390px, calc(100vw - 32px)); display: grid; gap: 10px; z-index: 2147483647; pointer-events: none; visibility: visible; max-height: calc(100vh - 44px); overflow-y: auto; }
+.bpt-aviso { --bpt-cor: #60a5fa; display: flex; align-items: flex-start; gap: 12px; padding: 16px 14px; background: #171c25; border: 1px solid #333d4d; border-left: 4px solid var(--bpt-cor); border-radius: 10px; box-shadow: 0 10px 28px #0006; pointer-events: auto; animation: bpt-entrada .2s ease-out; }
+.bpt-aviso.bpt-erro { --bpt-cor: #fb7185; }
+.bpt-aviso.bpt-sucesso { --bpt-cor: #4ade80; }
+.bpt-aviso.bpt-atencao { --bpt-cor: #fbbf24; }
+.bpt-aviso-icone, .bpt-confirmacao-icone { display: grid; place-items: center; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid currentColor; color: var(--bpt-cor); background: #ffffff08; font: bold 19px/1 Arial, sans-serif; }
+.bpt-aviso-corpo { flex: 1; min-width: 0; text-align: left; }
+.bpt-aviso-titulo { display: block; font-size: 14px; font-weight: 700; color: #f8fafc; margin: 0 0 3px; }
+.bpt-avisos .bpt-aviso-texto { margin: 0; font-size: 13px; color: #cbd5e1; overflow-wrap: anywhere; }
+.bpt-avisos .bpt-aviso-fechar { flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 5px; background: transparent; color: #aebaca; font: 22px/1 Arial, sans-serif; cursor: pointer; }
+.bpt-avisos .bpt-aviso-fechar:hover { background: #ffffff12; color: white; }
+.bpt-confirmacao { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 25px; border: 1px solid #364153; border-radius: 14px; background: #171c25; box-shadow: 0 20px 70px #0008; text-align: left; }
+.bpt-confirmacao:not([open]) { display: none; }
+.bpt-confirmacao::backdrop { background: #080b12b8; }
+.bpt-confirmacao .bpt-confirmacao-icone { --bpt-cor: #fbbf24; width: 42px; height: 42px; margin-bottom: 15px; font-size: 25px; }
+.bpt-confirmacao h2 { font-size: 19px; margin: 0 0 8px; color: #f8fafc; }
+.bpt-confirmacao p { font-size: 14px; margin: 0; color: #cbd5e1; overflow-wrap: anywhere; }
+.bpt-confirmacao-acoes { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.bpt-confirmacao .bpt-confirmacao-acoes button { min-width: 95px; padding: 10px 15px; border-radius: 7px; border: 1px solid #455166; font: 600 14px Arial, sans-serif; cursor: pointer; }
+.bpt-confirmacao .bpt-confirmacao-cancelar { background: #242c39; color: #f1f5f9; }
+.bpt-confirmacao .bpt-confirmacao-aceitar { background: #2563eb; color: #fff; border-color: #2563eb !important; }
+.bpt-confirmacao .bpt-confirmacao-acoes button:hover { filter: brightness(1.15); }
+.bpt-avisos button:focus-visible, .bpt-confirmacao button:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
+@keyframes bpt-entrada { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 550px) { .bpt-avisos { top: 12px; right: 12px; width: calc(100vw - 24px); } }
+@media (prefers-reduced-motion: reduce) { .bpt-aviso { animation: none; } }

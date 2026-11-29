@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combos Empresariais | BackPack Tech</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cabecalho.css">
+    <link rel="stylesheet" href="css/combos.css">
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="cliente"></script>
+</head>
+<body>
+    <header class="bt-header">
+        <div class="bt-header-inner">
+            <a href="index.html" class="bt-logo">BackPack <span>Tech</span></a>
+            <nav class="bt-nav" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="index.html#categorias">Categorias</a>
+                <a href="produtos.html">Produtos</a>
+                <a href="combos.html" aria-current="page">Combos Empresariais</a>
+            </nav>
+            <div class="bt-actions">
+                <a href="login.html" class="bt-login" id="botaoEntrar">Entrar</a>
+                <a href="carrinho.html" class="bt-cart">🛒 Carrinho</a>
+                <a href="minha-conta.html" class="bt-account" id="contaUsuario" hidden>
+                    <span class="bt-avatar" id="avatarUsuario">U</span>
+                    <span id="nomeUsuario">Minha conta</span>
+                </a>
+                <button type="button" class="bt-logout" id="botaoSair" hidden>Sair</button>
+            </div>
+        </div>
+    </header>
+    <main class="combo-main">
+        <section class="combo-hero" aria-labelledby="comboTitulo">
+            <div class="combo-kicker">BackPack Tech • Soluções empresariais</div>
+            <h1 id="comboTitulo">Tecnologia para <span>toda a sua empresa.</span></h1>
+            <p>Monte uma solicitação personalizada de licenças digitais para sua equipe. Compre diferentes softwares em grandes quantidades, com análise comercial antes do pagamento.</p>
+            <a class="combo-button" href="#montar-combo">Montar meu combo</a>
+        </section>
+        <section class="combo-benefits" aria-label="Benefícios">
+            <article><strong>01 / Compras em volume</strong><p>Selecione diversos softwares sem o limite comercial da compra convencional.</p></article>
+            <article><strong>02 / Análise especializada</strong><p>Identifique sua empresa pelo CNPJ. Nossa equipe analisará a solicitação e poderá conceder um desconto.</p></article>
+            <article><strong>03 / Pagamento após aprovação</strong><p>Finalize a compra somente quando sua solicitação for aprovada.</p></article>
+        </section>
+        <section class="combo-section" id="montar-combo" aria-labelledby="comboMontarTitulo">
+            <h2 id="comboMontarTitulo">Monte seu combo empresarial</h2>
+            <p>Pesquise os softwares, escolha as quantidades e envie os dados da sua empresa para análise.</p>
+            <div class="combo-layout">
+                <div class="combo-panel">
+                    <h3>Softwares</h3>
+                    <div class="combo-filtros">
+                        <label>Pesquisar por nome<input id="comboBusca" type="search" placeholder="Ex.: Windows, Adobe..." autocomplete="off"></label>
+                        <label>Categoria<select id="comboCategoria"><option value="">Todas as categorias</option></select></label>
+                        <button type="button" id="comboLimpar" class="combo-button combo-secondary">Limpar filtros</button>
+                    </div>
+                    <p id="comboContagem" class="combo-status" aria-live="polite"></p>
+                    <p id="comboStatus" class="combo-status" role="status">Carregando catálogo...</p>
+                    <div id="comboProdutos" class="combo-list"></div>
+                    <p id="comboErroQuantidade" role="alert" hidden>Informe quantidades inteiras não negativas, dentro da capacidade técnica e financeira do sistema.</p>
+                </div>
+                <aside class="combo-panel combo-summary" aria-labelledby="comboResumoTitulo">
+                    <h3 id="comboResumoTitulo">Resumo da solicitação</h3>
+                    <dl aria-live="polite">
+                        <div><dt>Softwares selecionados</dt><dd id="comboTipos">0</dd></div>
+                        <div><dt>Total de licenças</dt><dd id="comboQuantidade">0</dd></div>
+                        <div class="combo-total"><dt>Valor estimado</dt><dd id="comboTotal">R$ 0,00</dd></div>
+                    </dl>
+                    <p class="combo-note">O valor é estimado, sem desconto. O preço final e o estoque serão confirmados pela equipe.</p>
+                    <button type="button" class="combo-button" id="comboContinuar" disabled aria-controls="comboEmpresa" aria-expanded="false">Continuar para dados da empresa</button>
+                    <small>Nenhuma cobrança será realizada ao enviar a solicitação.</small>
+                </aside>
+            </div>
+        </section>
+        <section id="comboEmpresa" class="combo-panel combo-empresa" hidden aria-labelledby="comboEmpresaTitulo">
+            <h2 id="comboEmpresaTitulo" tabindex="-1">Identificação empresarial</h2>
+            <p>Informe os dados da empresa que receberá as licenças. Todos os campos são obrigatórios.</p>
+            <form id="comboEmpresaForm" novalidate>
+                <div class="combo-form-grid">
+                    <label>CNPJ<input name="cnpj" id="comboCnpj" type="text" maxlength="18" placeholder="00.000.000/0000-00" autocapitalize="characters" autocomplete="off" required aria-describedby="comboCnpjAjuda"><small id="comboCnpjAjuda">14 caracteres; aceita o formato numérico ou alfanumérico.</small></label>
+                    <label>Razão social<input name="razao_social" maxlength="200" autocomplete="organization" required></label>
+                    <label>Responsável pela compra<input name="responsavel" maxlength="150" autocomplete="name" required></label>
+                    <label>E-mail corporativo<input name="email_corporativo" type="email" maxlength="254" autocomplete="email" required></label>
+                    <label>Telefone<input name="telefone" type="tel" maxlength="30" autocomplete="tel" required></label>
+                </div>
+                <p id="comboEmpresaFeedback" class="combo-feedback" role="status" aria-live="polite"></p>
+                <div class="combo-form-actions">
+                    <button type="button" class="combo-button combo-secondary" id="comboVoltar">Voltar aos produtos</button>
+                    <button type="submit" class="combo-button" id="comboValidar">Validar dados da empresa</button>
+                </div>
+                <div id="comboEmpresaPronto" class="combo-note" hidden><p>Dados validados. Confira as quantidades e envie para análise. Nenhuma cobrança será realizada.</p><button type="button" id="comboEnviar" class="combo-button">Enviar solicitação para análise</button></div>
+                <p id="comboResultado" class="combo-note" role="status" hidden></p>
+            </form>
+        </section>
+        <section class="combo-panel combo-empresa" aria-labelledby="comboHistoricoTitulo">
+            <h2 id="comboHistoricoTitulo">Minhas solicitações empresariais</h2>
+            <p>Consulte o protocolo e o andamento dos seus últimos 20 combos.</p>
+            <button type="button" class="combo-button combo-secondary" id="comboAtualizar">Atualizar solicitações</button>
+            <div id="comboHistorico" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+    <footer class="combo-footer">© 2026 BackPack Tech. Todos os direitos reservados. <a href="index.html">Voltar à loja</a></footer>
+    <script src="js/usuario-cabecalho.js"></script>
+    <script src="js/combos.js"></script>
+</body>
+</html>

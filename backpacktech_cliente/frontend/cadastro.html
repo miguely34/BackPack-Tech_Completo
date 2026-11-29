@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro | BackPack Tech</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+
+    <link rel="stylesheet" href="css/avisos.css">
+    <script src="js/avisos.js" data-bpt-area="cliente"></script>
+    </head>
+
+<body class="pagina-login">
+
+    <main class="login-container">
+
+        <!-- LADO ESQUERDO -->
+        <section class="login-banner">
+
+            <a href="index.html" class="login-logo">
+                BackPack <span>Tech</span>
+            </a>
+
+            <div class="login-banner-texto">
+
+                <p class="subtitulo">SUA LOJA DE SOFTWARES DIGITAIS</p>
+
+                <h1>
+                    Faça parte da<br>
+                    <span>BackPack Tech.</span>
+                </h1>
+
+                <p>
+                    Crie sua conta e tenha acesso a softwares,
+                    licenças digitais e muito mais.
+                </p>
+
+            </div>
+
+            <span class="login-copyright">
+                © 2026 BackPack Tech
+            </span>
+
+        </section>
+
+        <!-- LADO DIREITO -->
+        <section class="login-formulario">
+
+            <a href="index.html" class="voltar-inicio">
+                ← Voltar para a loja
+            </a>
+
+            <div class="login-form-conteudo">
+
+                <div class="login-titulo">
+
+                    <h2>Crie sua conta</h2>
+
+                    <p>Preencha os dados para começar.</p>
+
+                </div>
+
+                <form id="formCadastro">
+
+                    <!-- NOME -->
+                    <div class="campo">
+
+                        <label for="nome">Nome completo</label>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite seu nome completo"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- CPF -->
+                    <div class="campo">
+
+                        <label for="cpf">CPF</label>
+
+                        <input
+                            type="text"
+                            id="cpf"
+                            name="cpf"
+                            placeholder="000.000.000-00"
+                            maxlength="14"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="campo">
+
+                        <label for="email">E-mail</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu e-mail"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- TELEFONE -->
+                    <div class="campo">
+
+                        <label for="telefone">Telefone</label>
+
+                        <input
+                            type="tel"
+                            id="telefone"
+            name="telefone"
+            placeholder="(00) 00000-0000"
+            required
+        >
+
+    </div>
+
+    <!-- SENHA -->
+    <div class="campo">
+
+        <label for="senha">Senha</label>
+
+        <input
+            type="password"
+            id="senha"
+            name="senha"
+            placeholder="Crie uma senha"
+            minlength="8"
+            required
+        >
+
+    </div>
+
+    <!-- CONFIRMAR SENHA -->
+    <div class="campo">
+
+        <label for="confirmarSenha">Confirmar senha</label>
+
+        <input
+            type="password"
+            id="confirmarSenha"
+            name="confirmarSenha"
+            placeholder="Digite a senha novamente"
+            minlength="8"
+            required
+        >
+
+    </div>
+
+    <!-- TERMOS -->
+    <div class="cadastro-termos">
+
+        <label>
+            <input type="checkbox" id="termos" required>
+
+            Li e aceito os
+            <a href="#">termos de uso</a>
+            e a
+            <a href="#">política de privacidade</a>.
+        </label>
+
+    </div>
+
+    <!-- BOTÃO -->
+    <button type="submit" class="btn-login-submit">
+        Criar minha conta
+    </button>
+
+</form>
+
+<!-- LOGIN -->
+<div class="login-cadastro">
+
+    <p>
+        Já possui uma conta?
+        <a href="login.html">Entrar</a>
+    </p>
+
+</div>
+
+<div class="login-seguranca">
+
+    <span>🔒</span>
+
+    <p>
+        Seus dados são protegidos e utilizados
+        com segurança.
+    </p>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<script src="js/links-simulados.js"></script>
+<script src="js/cadastro.js"></script>
+
+</body>
+</html>
