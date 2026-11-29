@@ -1,4 +1,4 @@
-
+﻿
 const formulario = document.getElementById("formCadastro");
 
 formulario.addEventListener("submit", async function(event) {
@@ -27,7 +27,7 @@ formulario.addEventListener("submit", async function(event) {
     botao.textContent = "Cadastrando...";
 
     try {
-        const resposta = await fetch("http://127.0.0.1:5000/api/clientes", {
+        const resposta = await fetch(`${(window.location.port === "5500" ? "http://127.0.0.1:5000" : "")}/api/clientes`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
