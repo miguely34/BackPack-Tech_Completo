@@ -1,50 +1,33 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BackPack Tech | Softwares Digitais</title>
+    <title>Login | BackPack Tech</title>
     <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
 
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/cabecalho.css">
+    <link rel="stylesheet" href="css/login.css">
 
     <link rel="stylesheet" href="css/avisos.css">
     <script src="js/avisos.js" data-bpt-area="cliente"></script>
-</head>
+    </head>
 
-<body>
+<body class="pagina-login">
 
-    <!-- CABEÇALHO -->
-    <header class="bt-header">
-        <div class="bt-header-inner">
-            <a href="index.html" class="bt-logo">BackPack <span>Tech</span></a>
-            <nav class="bt-nav" aria-label="Navegação principal">
-                <a href="index.html" aria-current="page">Início</a>
-                <a href="index.html#categorias">Categorias</a>
-                <a href="produtos.html">Produtos</a>
-                <a href="combos.html">Combos Empresariais</a>
-            </nav>
-            <div class="bt-actions">
-                <a href="login.html" class="bt-login" id="botaoEntrar">Entrar</a>
-                <a href="carrinho.html" class="bt-cart">Carrinho</a>
-                <a href="minha-conta.html" class="bt-account" id="contaUsuario" hidden>
-                    <span class="bt-avatar" id="avatarUsuario">U</span>
-                    <span id="nomeUsuario">Minha conta</span>
-                </a>
-                <button type="button" class="bt-logout" id="botaoSair" hidden>Sair</button>
-            </div>
-        </div>
-    </header>
+    <main class="login-container">
 
-    <!-- PÁGINA PRINCIPAL -->
-    <main>
+        <!-- LADO ESQUERDO -->
+        <section class="login-banner">
 
-        <section class="banner" id="inicio">
+            <a href="index.html" class="login-logo">
+                BackPack <span>Tech</span>
+            </a>
 
-            <div class="banner-conteudo">
+            <div class="login-banner-texto">
 
                 <p class="subtitulo">SUA LOJA DE SOFTWARES DIGITAIS</p>
 
@@ -53,224 +36,119 @@
                     <span>simplifica sua vida.</span>
                 </h1>
 
-                <p class="descricao">
-                    Encontre licenças, softwares e ferramentas digitais
-                    para aumentar sua produtividade e segurança.
+                <p>
+                    Acesse sua conta e tenha seus softwares
+                    sempre ao seu alcance.
                 </p>
 
-                <a href="#categorias" class="btn-explorar">
-                    Explorar softwares →
-                </a>
-
             </div>
+
+            <span class="login-copyright">
+                © 2026 BackPack Tech
+            </span>
 
         </section>
 
-        <!-- CATEGORIAS DE SOFTWARES -->
-        <section class="categorias" id="categorias">
+        <!-- LADO DIREITO -->
+        <section class="login-formulario">
 
-            <div class="categorias-cabecalho">
-                <p class="subtitulo">NAVEGUE POR DEPARTAMENTO</p>
+            <a href="index.html" class="voltar-inicio">
+                ← Voltar para a loja
+            </a>
 
-                <h2>Explore nossas <span>categorias</span></h2>
+            <div class="login-form-conteudo">
 
-                <p>Encontre as ferramentas ideais para o seu dia a dia.</p>
-            </div>
+                <div class="login-titulo">
 
-            <div class="categorias-grid">
+                    <h2>Bem-vindo de volta!</h2>
 
-                <!-- WINDOWS -->
-                <a href="produtos.html" class="categoria-card">
+                    <p>
+                        Entre na sua conta para continuar.
+                    </p>
 
-                    <div class="categoria-imagem windows">
-                        <span>⊞</span>
-                    </div>
-
-                    <div class="categoria-info">
-                        <h3>Windows</h3>
-                        <p>Sistemas operacionais e licenças</p>
-                        <span class="categoria-link">Explorar →</span>
-                    </div>
-
-                </a>
-
-                <!-- ANTIVIRUS -->
-                <a href="produtos.html" class="categoria-card">
-
-                    <div class="categoria-imagem antivirus">
-                        <span>🛡</span>
-                    </div>
-
-                    <div class="categoria-info">
-                        <h3>Antivírus</h3>
-                        <p>Proteção e segurança digital</p>
-                        <span class="categoria-link">Explorar →</span>
-                    </div>
-
-                </a>
-
-                <!-- PRODUTIVIDADE -->
-                <a href="produtos.html" class="categoria-card">
-
-                    <div class="categoria-imagem produtividade">
-                        <span>▤</span>
-                    </div>
-
-                    <div class="categoria-info">
-                        <h3>Produtividade</h3>
-                        <p>Office e ferramentas de trabalho</p>
-                        <span class="categoria-link">Explorar →</span>
-                    </div>
-
-                </a>
-
-                <!-- DESIGN -->
-                <a href="produtos.html" class="categoria-card">
-
-                    <div class="categoria-imagem design">
-                        <span>✎</span>
-                    </div>
-
-                    <div class="categoria-info">
-                        <h3>Design e edição</h3>
-                        <p>Criação e edição profissional</p>
-                        <span class="categoria-link">Explorar →</span>
-                    </div>
-
-                </a>
-
-                <!-- ENGENHARIA -->
-                <a href="produtos.html" class="categoria-card">
-
-                    <div class="categoria-imagem engenharia">
-                        <span>⌘</span>
-                    </div>
-
-                    <div class="categoria-info">
-                        <h3>Engenharia</h3>
-                        <p>Softwares técnicos e 3D</p>
-                        <span class="categoria-link">Explorar →</span>
-                    </div>
-
-                </a>
-
-                <!-- UTILITARIOS -->
-                <a href="produtos.html" class="categoria-card">
-
-                    <div class="categoria-imagem utilitarios">
-                        <span>⚙</span>
-                    </div>
-
-                    <div class="categoria-info">
-                        <h3>Utilitários</h3>
-                        <p>Ferramentas para o seu computador</p>
-                        <span class="categoria-link">Explorar →</span>
-                    </div>
-
-                </a>
-
-            </div>
-
-        </section>
-
-        <!-- BENEFÍCIOS DA LOJA -->
-        <section class="beneficios">
-
-            <div class="beneficio">
-                <div class="beneficio-texto">
-                    <h3>Entrega digital</h3>
-                    <p>Receba seus produtos digitalmente.</p>
                 </div>
-            </div>
 
-            <div class="beneficio">
-                <div class="beneficio-texto">
-                    <h3>Compra segura</h3>
-                    <p>Segurança em todas as etapas.</p>
-                </div>
-            </div>
+                <form id="formLogin">
 
-            <div class="beneficio">
-                <div class="beneficio-texto">
-                    <h3>Suporte especializado</h3>
-                    <p>Auxílio para suas dúvidas.</p>
-                </div>
-            </div>
+                    <!-- EMAIL -->
+                    <div class="campo">
 
-            <div class="beneficio">
-                <div class="beneficio-texto">
-                    <h3>Licenças digitais</h3>
-                    <p>Praticidade para ativar seus softwares.</p>
+                        <label for="email">E-mail</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu e-mail"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- SENHA -->
+                    <div class="campo">
+
+                        <label for="senha">Senha</label>
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Digite sua senha"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- OPÇÕES -->
+                    <div class="login-opcoes">
+
+                        <label class="lembrar">
+                            <input type="checkbox" id="lembrar">
+                            Lembrar de mim
+                        </label>
+
+                        <a href="#" class="esqueci-senha">
+                            Esqueci minha senha
+                        </a>
+
+                    </div>
+
+                    <!-- BOTÃO -->
+                    <button type="submit" class="btn-login-submit">
+                        Entrar na minha conta
+                    </button>
+
+                </form>
+
+                <!-- CADASTRO -->
+                <div class="login-cadastro">
+
+                    <p>
+                        Ainda não tem uma conta?
+                        <a href="cadastro.html">Cadastre-se</a>
+                    </p>
+
                 </div>
+
+                <div class="login-seguranca">
+
+                    <p>
+                        Seus dados são protegidos e utilizados
+                        com segurança.
+                    </p>
+
+                </div>
+
             </div>
 
         </section>
 
     </main>
 
-    <!-- RODAPÉ -->
-    <footer class="rodape">
-
-        <div class="rodape-conteudo">
-
-            <!-- IDENTIDADE -->
-            <div class="rodape-marca">
-
-                <div class="logo">
-                    <a href="#inicio">BackPack <span>Tech</span></a>
-                </div>
-
-                <p>
-                    Sua loja de softwares digitais.
-                    Tecnologia, segurança e praticidade
-                    em um só lugar.
-                </p>
-
-            </div>
-
-            <!-- NAVEGAÇÃO -->
-            <div class="rodape-coluna">
-
-                <h3>Navegação</h3>
-
-                <a href="#inicio">Início</a>
-                <a href="#categorias">Categorias</a>
-                <a href="produtos.html">Produtos</a>
-                <a href="combos.html">Combos Empresariais</a>
-
-            </div>
-
-            <!-- CATEGORIAS -->
-            <div class="rodape-coluna">
-
-                <h3>Departamentos</h3>
-
-                <a href="#categorias">Windows</a>
-                <a href="#categorias">Antivírus</a>
-                <a href="#categorias">Produtividade</a>
-                <a href="#categorias">Utilitários</a>
-
-            </div>
-
-        </div>
-
-        <!-- COPYRIGHT -->
-        <div class="rodape-final">
-
-            <p>
-                © 2026 BackPack Tech. Todos os direitos reservados.
-            </p>
-
-            <p>
-                Desenvolvido com tecnologia e inovação.
-            </p>
-
-        </div>
-
-    </footer>
-
-    <!-- JAVASCRIPT -->
-    <script src="js/usuario-cabecalho.js"></script>
+    <script src="js/links-simulados.js"></script>
+    <script src="js/login.js"></script>
 
 </body>
+
 </html>
