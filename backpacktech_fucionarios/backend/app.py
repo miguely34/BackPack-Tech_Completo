@@ -9,7 +9,8 @@ from datetime import date, datetime, timezone
 from decimal import Decimal, InvalidOperation
 
 from dotenv import load_dotenv
-from flask import Flask, request, jsonify, session, Response
+from flask import Flask, request, jsonify, session, Response, send_from_directory
+from werkzeug.middleware.proxy_fix import ProxyFix
 from flask_cors import CORS
 from psycopg2.errors import UniqueViolation, ForeignKeyViolation
 
@@ -26,13 +27,17 @@ from database.database_funcionarios import (
 
 load_dotenv()
 
+IS_PRODUCTION = bool(os.getenv("RENDER"))
+FRONTEND_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend"))
+
 app = Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
 
 # Configuração da sessão
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = False 
+app.config["SESSION_COOKIE_SECURE"] = IS_PRODUCTION 
 app.config["SESSION_COOKIE_NAME"] = "session_funcionarios"
 
 if not app.config["SECRET_KEY"]:
@@ -260,11 +265,6 @@ def exigir_acesso(cargos_permitidos):
     return usuario, None
 
 
-@app.route("/", methods=["GET"])
-def inicio():
-    return {
-        "mensagem": "BackPack Tech - API dos Funcionários funcionando!"
-    }
 
 
 # ========================================
@@ -2874,6 +2874,33 @@ def entregar_licencas_combo(id_combo):
     except Exception:
         app.logger.exception('Falha nas entregas empresariais')
         return jsonify({'erro':'Não foi possível confirmar a operação. Atualize os detalhes antes de repetir.'}),500
+
+
+
+@app.route("/api/health", methods=["GET"])
+def health_check():
+    return jsonify({
+        "status": "ok",
+        "ambiente": "producao" if IS_PRODUCTION else "desenvolvimento",
+        "mensagem": "BackPack Tech API (Funcionarios) funcionando!"
+    }), 200
+
+
+@app.route("/", methods=["GET"])
+def servir_inicio():
+    return send_from_directory(FRONTEND_DIR, "login.html")
+
+
+@app.route("/<path:caminho>", methods=["GET"])
+def servir_frontend(caminho):
+    if caminho.startswith("api/"):
+        return jsonify({"erro": "Recurso não encontrado."}), 404
+    caminho_normalizado = os.path.normpath(caminho)
+    if caminho_normalizado.startswith("..") or os.path.isabs(caminho_normalizado):
+        return jsonify({"erro": "Recurso não encontrado."}), 404
+    if os.path.isfile(os.path.join(FRONTEND_DIR, caminho_normalizado)):
+        return send_from_directory(FRONTEND_DIR, caminho)
+    return jsonify({"erro": "Recurso não encontrado."}), 404
 
 
 if __name__ == "__main__":

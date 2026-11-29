@@ -1,5 +1,5 @@
-// BACKPACK TECH — CLIENTES REAIS (SUPABASE)
-const API_CLIENTES = "http://127.0.0.1:5001/api/admin/clientes";
+﻿// BACKPACK TECH — CLIENTES REAIS (SUPABASE)
+const API_CLIENTES = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/clientes");
 const PERMITIR_EDICAO = true;
 
 const listaClientes = document.getElementById("listaClientes");

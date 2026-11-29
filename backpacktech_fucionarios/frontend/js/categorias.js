@@ -1,7 +1,7 @@
-// ========================================
+﻿// ========================================
 // BACKPACK TECH — CATEGORIAS DO SUPABASE
 // ========================================
-const API_CATEGORIAS = "http://127.0.0.1:5001/api/admin/categorias";
+const API_CATEGORIAS = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/categorias");
 
 const listaCategorias = document.getElementById("listaCategorias");
 const modal = document.getElementById("modalCategoria");

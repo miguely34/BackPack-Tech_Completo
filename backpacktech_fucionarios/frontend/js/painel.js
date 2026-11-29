@@ -1,6 +1,6 @@
-// Painel real da BackPack Tech — usa a sessão atual do funcionário.
-const API_PAINEL = "http://127.0.0.1:5001/api/admin/painel";
-const API_SESSAO = "http://127.0.0.1:5001/api/sessao";
+﻿// Painel real da BackPack Tech — usa a sessão atual do funcionário.
+const API_PAINEL = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/painel");
+const API_SESSAO = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/sessao");
 
 const botaoAtualizar = document.getElementById("atualizarPainel");
 const mensagemPainel = document.getElementById("mensagemPainel");

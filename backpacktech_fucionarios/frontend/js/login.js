@@ -1,4 +1,4 @@
-const formulario = document.getElementById("loginForm");
+﻿const formulario = document.getElementById("loginForm");
 const senha = document.getElementById("senha");
 const togglePassword = document.getElementById("togglePassword");
 const mensagem = document.getElementById("mensagem");
@@ -32,7 +32,7 @@ formulario.addEventListener("submit", async function (event) {
     mensagem.textContent = "Verificando credenciais...";
 
     try {
-        const resposta = await fetch("http://127.0.0.1:5001/api/login", {
+        const resposta = await fetch(((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/login"), {
             method: "POST",
             credentials: "include",
             headers: {

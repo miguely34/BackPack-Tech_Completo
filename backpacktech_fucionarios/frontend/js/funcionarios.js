@@ -1,7 +1,7 @@
-// ============================================================================
+﻿// ============================================================================
 // BACKPACK TECH — FUNCIONÁRIOS REAIS NO SUPABASE (public.acesso_admin + HIERARQUIA)
 // ============================================================================
-const API_FUNCIONARIOS = "http://127.0.0.1:5001/api/admin/funcionarios";
+const API_FUNCIONARIOS = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/funcionarios");
 
 const listaFuncionarios = document.getElementById("listaFuncionarios");
 const modal = document.getElementById("modalFuncionario");

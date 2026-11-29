@@ -1,5 +1,5 @@
-
-const API_PRODUTOS = "http://127.0.0.1:5001/api/admin/produtos";
+﻿
+const API_PRODUTOS = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/produtos");
 
 const listaProdutos = document.getElementById("listaProdutos");
 const pesquisa = document.getElementById("pesquisa");
@@ -225,7 +225,7 @@ async function carregarProdutos() {
 
 async function carregarFornecedores() {
     const resposta = await fetch(
-        "http://127.0.0.1:5001/api/admin/fornecedores",
+        ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/fornecedores"),
         {
             credentials: "include",
             cache: "no-store"

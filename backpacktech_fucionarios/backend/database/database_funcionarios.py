@@ -91,7 +91,7 @@ def criar_conexao_postgres():
     """Abre uma conexão com o PostgreSQL no Supabase retornando dicionários."""
     if not DATABASE_URL:
         raise ValueError("Variável DATABASE_URL não encontrada no arquivo .env de Funcionários.")
-    return psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor)
+    return psycopg2.connect(DATABASE_URL, cursor_factory=RealDictCursor, connect_timeout=10)
 
 
 @contextmanager
@@ -110,7 +110,7 @@ def get_admin_db_cursor(commit: bool = False, modo_apenas_leitura: bool = False)
 
         role_alvo = DB_ANALYST_ROLE if modo_apenas_leitura else DB_ADMIN_ROLE
         if role_alvo:
-            cur.execute(f"SET ROLE {role_alvo};")
+            cur.execute(f"SET LOCAL ROLE {role_alvo};")
 
         yield cur
 

@@ -1,7 +1,7 @@
-// ========================================
+﻿// ========================================
 // PEDIDOS REAIS — BACKPACK TECH (CASCATA + MONGODB)
 // ========================================
-const API_PEDIDOS = "http://127.0.0.1:5001/api/admin/pedidos";
+const API_PEDIDOS = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/pedidos");
 const PERMITIR_ALTERAR_STATUS = true;
 
 const lista = document.getElementById("listaPedidos");

@@ -1,6 +1,6 @@
-(() => {
+﻿(() => {
     'use strict';
-    const API = 'http://127.0.0.1:5001/api/admin/combos';
+    const API = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/combos");
     const el = id => document.getElementById(id);
     const statusLabels = {AGUARDANDO_ANALISE:'Aguardando análise',APROVADO:'Aprovado',RECUSADO:'Recusado',AGUARDANDO_PAGAMENTO:'Aguardando pagamento',PAGO:'Pago',CONCLUIDO:'Concluído',CANCELADO:'Cancelado'};
     const node = (tag,text,classe) => { const n=document.createElement(tag); if(text!==undefined)n.textContent=text; if(classe)n.className=classe; return n; };

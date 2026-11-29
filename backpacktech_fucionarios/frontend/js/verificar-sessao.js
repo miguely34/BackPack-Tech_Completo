@@ -1,4 +1,4 @@
-//guarda sessões
+﻿//guarda sessões
 
 document.documentElement.style.visibility = "hidden";
 
@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const paginaAtual = window.location.pathname.split("/").pop() || "painel.html";
 
     try {
-        const resposta = await fetch("http://127.0.0.1:5001/api/sessao", {
+        const resposta = await fetch(((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/sessao"), {
             method: "GET",
             credentials: "include",
             cache: "no-store"
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         botaoSair.addEventListener("click", async function (event) {
             event.preventDefault();
             try {
-                await fetch("http://127.0.0.1:5001/api/logout", {
+                await fetch(((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/logout"), {
                     method: "POST",
                     credentials: "include"
                 });

@@ -1,7 +1,7 @@
-// BACKPACK TECH — Categorias dinâmicas no formulário Produtos.
+﻿// BACKPACK TECH — Categorias dinâmicas no formulário Produtos.
 // Script adicional: não substitui produtos.js nem a integração de fornecedores.
 (() => {
-    const API_CATEGORIAS = "http://127.0.0.1:5001/api/admin/categorias";
+    const API_CATEGORIAS = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/categorias");
     const seletor = document.getElementById("categoria");
     if (!seletor) return;
 

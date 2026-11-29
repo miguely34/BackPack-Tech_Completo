@@ -1,5 +1,5 @@
-// BACKPACK TECH — FORNECEDORES REAIS (SUPABASE + HIERARQUIA)
-const API_FORNECEDORES = "http://127.0.0.1:5001/api/admin/fornecedores";
+﻿// BACKPACK TECH — FORNECEDORES REAIS (SUPABASE + HIERARQUIA)
+const API_FORNECEDORES = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/fornecedores");
 
 const listaFornecedores = document.getElementById("listaFornecedores");
 const pesquisa = document.getElementById("pesquisa");

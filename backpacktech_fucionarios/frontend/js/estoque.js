@@ -1,5 +1,5 @@
-// BACKPACK TECH — ESTOQUE DIGITAL (SUPABASE)
-const API_ESTOQUE = "http://127.0.0.1:5001/api/admin/estoque";
+﻿// BACKPACK TECH — ESTOQUE DIGITAL (SUPABASE)
+const API_ESTOQUE = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/estoque");
 const listaEstoque = document.getElementById("listaEstoque");
 const modal = document.getElementById("modalEstoque");
 const formulario = document.getElementById("formEstoque");

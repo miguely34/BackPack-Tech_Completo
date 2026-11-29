@@ -1,7 +1,7 @@
-// ============================================================================
+﻿// ============================================================================
 // BACKPACK TECH — ENTREGAS DIGITAIS ESD (SUPABASE + MONGODB ATLAS)
 // ============================================================================
-const API_ENTREGAS = "http://127.0.0.1:5001/api/admin/entregas";
+const API_ENTREGAS = ((window.location.port === "5500" ? "http://127.0.0.1:5001" : "") + "/api/admin/entregas");
 
 const listaEntregas = document.getElementById("listaEntregas");
 const pesquisa = document.getElementById("pesquisaEntrega");
